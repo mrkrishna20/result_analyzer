@@ -1,0 +1,17 @@
+# filepath: config/sidekiq.yml
+:concurrency: 5
+:max_retries: 3
+:queues:
+  - default
+  - mailers
+
+:schedule:
+  compute_daily_statistics:
+    cron: "0 18 * * *"  # Daily at 6:00 PM
+    class: ComputeDailyStatisticsJob
+    queue: default
+
+  compute_monthly_averages:
+    cron: "0 18 * * 1"  # Every Monday at 6:00 PM
+    class: ComputeMonthlyAveragesJob
+    queue: default
